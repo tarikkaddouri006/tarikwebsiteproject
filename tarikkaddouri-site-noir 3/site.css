@@ -89,6 +89,7 @@ nav button{text-transform:uppercase}
 #win-about .body{padding:44px 44px 36px}
 .ab-role{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin-bottom:26px}
 .ab-line{font-size:15px;line-height:1.7;letter-spacing:.02em}
+.ab-blurb{font-size:13px;line-height:1.7;letter-spacing:.02em;color:var(--mute);margin:10px 0 0;max-width:40ch}
 .ab-rule{width:28px;height:1px;background:var(--w);opacity:.5;margin:40px 0 34px}
 #win-about .credo{font-size:46px;line-height:1.02;margin:0;color:#fff}
 #win-about .sig{width:110px;margin:46px 0 0 auto;opacity:.75}
