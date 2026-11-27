@@ -88,27 +88,22 @@ vec2 obj(vec3 p){
     loop=max(loop,-gap*.3);
     return U(U(vec2(earth,9.),vec2(bar,1.)),vec2(loop,1.));
   }
-  if(ID<1.5){ // GLOURI: the House, travertine floors swept around a glass core, lattice crown
-    vec3 q=p-vec3(0.,G,0.);
-    float d=1e3;
-    for(int i=0;i<4;i++){
-      float fi=float(i);
-      float th=fi==0.?.25:fi==1.?1.35:fi==2.?2.45:.75;
-      float L=.82-fi*.08,W=.44-fi*.04;
-      vec2 s=q.xz*rot(th);
-      float y=.12+fi*.165+.03*s.x+.1*(s.x/L)*(s.x/L);
-      float Rr=(L*L+W*W)/(2.*W);
-      float lens=max(length(s-vec2(0.,Rr-W)),length(s+vec2(0.,Rr-W)))-Rr;
-      float dy=abs(q.y-y)-.032;
-      d=min(d,(length(max(vec2(lens,dy),0.))+min(max(lens,dy),0.)-.02)*.85);
-    }
-    float core=max(length(q.xz)-.4+.08*q.y,abs(q.y-.36)-.34);
-    float arch=max(abs(q.y-.04)-.1,-(length(q.xz)-.25));
-    vec3 s=q-vec3(0.,.9,0.);
-    float k=24.;float sph=abs(length(s)-.17)-.01;float lat=(abs(dot(sin(s*k),cos(s.zxy*k)))-.55)/k;
-    float crown=max(sph,lat*.8);
-    float nest=tor((q-vec3(0.,.75,0.)).xzy,vec2(.17,.035));
-    return U(U(vec2(min(d,nest),4.),vec2(core,12.)),vec2(crown,10.));
+  if(ID<1.5){ // GLOURI: the floating lattice
+    vec3 q=p-vec3(0.,G+.62,0.);
+    q.xy*=rot(-.6);q.yz*=rot(-1.2);
+    vec2 a2=q.xz;
+    float fo=(length((a2-vec2(.34,0.))/vec2(.45,.2))-1.)*.2;
+    float he=(length((a2-vec2(-.42,.01))/vec2(.32,.15))-1.)*.15;
+    float kk=.12;float hh=clamp(.5+.5*(he-fo)/kk,0.,1.);float o2=mix(he,fo,hh)-kk*hh*(1.-hh);
+    float tk=mix(.075,.04,smoothstep(-.5,.6,q.x));
+    float yc=.04*sin(q.x*3.);
+    vec2 e=vec2(o2,abs(q.y-yc)-tk);
+    float solid=length(max(e,0.))+min(max(e.x,e.y),0.);
+    float k=24.;vec3 s=q*k;
+    float lat=(abs(dot(sin(s),cos(s.zxy)))-.2)/k*.7;
+    float rim=max(abs(o2+.01)-.01,abs(q.y-yc)-tk);
+    float d=min(max(solid,lat),rim);
+    return vec2(d*.9,1.);
   }
   if(ID<2.5){ // STOURI: the symbol, two blades
     vec3 q=p-vec3(0.,G+.62,0.);

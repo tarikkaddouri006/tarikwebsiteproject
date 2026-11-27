@@ -328,11 +328,23 @@ window.NO_LIGHT = true;
       const ic = w._icon; setTimeout(() => { ic.classList.remove('land'); void ic.offsetWidth; ic.classList.add('land'); }, 330);
     }
     w.classList.add('closing');
-    w._ct = setTimeout(() => { w.getAnimations().forEach(a => a.cancel()); w.classList.remove('fromicon'); w.classList.remove('open', 'closing'); w.hidden = true; if (!document.querySelector('.win.open:not(.closing)')) document.body.classList.remove('win-on'); w.style.left = ''; w.style.top = ''; w.style.transform = ''; }, 420);
+    w._ct = setTimeout(() => { w.getAnimations().forEach(a => a.cancel()); w.classList.remove('fromicon'); w.classList.remove('open', 'closing'); w.hidden = true; if (!document.querySelector('.win.open:not(.closing)')) document.body.classList.remove('win-on'); w.style.left = ''; w.style.top = ''; w.style.transform = ''; w.style.width = ''; }, 420);
   }
   document.querySelectorAll('[data-win]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const id = 'win-' + b.dataset.win; switchTo(() => document.getElementById(id).classList.contains('open'), () => openWin(b.dataset.win)); }));
   document.querySelectorAll('.win').forEach(w => {
     w.querySelector('.x').addEventListener('click', () => closeWin(w));
+    // resize from the corner: width changes, the film keeps its frame
+    const grip = document.createElement('span'); grip.className = 'grip'; grip.setAttribute('aria-hidden', 'true'); w.appendChild(grip);
+    grip.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      const r = w.getBoundingClientRect(), sx = e.clientX;
+      w.getAnimations().forEach(a => a.cancel());
+      w.style.transform = 'none'; w.style.left = r.left + 'px'; w.style.top = r.top + 'px'; w.style.width = r.width + 'px';
+      grip.setPointerCapture(e.pointerId);
+      const mv = ev => { w.style.width = Math.max(340, Math.min(innerWidth - r.left - 8, r.width + ev.clientX - sx)) + 'px'; };
+      const up = () => { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', up); };
+      grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', up);
+    });
     w.addEventListener('pointerdown', () => { w.style.zIndex = ++z; });
     const bar = w.querySelector('.bar');
     bar.addEventListener('pointerdown', e => {

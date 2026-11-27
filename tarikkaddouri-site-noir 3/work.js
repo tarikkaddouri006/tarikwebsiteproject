@@ -6,7 +6,7 @@ window.WORK = {
     items: [
       { video: 'media/stage-talk.mp4', poster: 'media/stage-talk.jpg', cap: 'Pure Performance · Porsche Studio' },
       { video: 'media/linq-promo.mp4', poster: 'media/linq-promo.jpg', cap: 'Pure Performance' },
-      { src: 'work/glouri-house.jpg', cap: 'The House, blue hour' },
+      { video: 'media/prince-gas.mp4', poster: 'media/prince-gas.jpg', cap: 'Prince Tavizon · LINQ' },
       { video: 'media/linq-lattice.mp4', poster: 'media/linq-lattice.jpg', cap: 'Lattice' },
       { video: 'media/news.mp4', poster: 'media/news.jpg', cap: 'FashioNXT · Emerging Designer' }
     ]
@@ -28,8 +28,8 @@ window.WORK = {
     no: 'TK—S', title: 'STOURI', line: 'Sport commercialization office. Oregon, Japan, USR.',
     link: { href: 'https://www.stouri.co', label: 'stouri.co' },
     items: [
+      { video: 'media/six21-double.mp4', poster: 'media/six21-double.jpg', cap: 'SIX21 · Digital Double, Jordon & Nasir' },
       { video: 'media/oregon-japan.mp4', poster: 'media/oregon-japan.jpg', cap: 'Oregon 7v7 · Japan' },
-      { video: 'media/six21-double.mp4', poster: 'media/six21-double.jpg', cap: 'SIX21 · Digital Double' },
       { video: 'media/ua.mp4', poster: 'media/ua.jpg', cap: 'Under Armour · Human Movement System' },
       { video: 'media/coach-v.mp4', poster: 'media/coach-v.jpg', cap: 'USR Intelligence · Coach V', fit: 'contain' },
       { video: 'media/usr-acc.mp4', poster: 'media/usr-acc.jpg', cap: 'USR Verified · Acceleration' }
@@ -41,7 +41,7 @@ window.WORK = {
     items: [
       { video: 'media/quest-silver.mp4', poster: 'media/quest-silver.jpg', cap: 'Quest 01 · Silver Falls, ft. Jurrion' },
       { video: 'media/quest-takumi.mp4', poster: 'media/quest-takumi.jpg', cap: 'Quest 02 · Oregon, ft. DJ Takumii' },
-      { video: 'media/quest-catalina.mp4', poster: 'media/quest-catalina.jpg', cap: 'Quest 03 · Catalina Island' }
+      { video: 'media/quest-catalina.mp4', poster: 'media/quest-catalina.jpg', cap: 'Quest 03 · Catalina Island, ft. Elizabeth Eddy' }
     ]
   },
   ouri: {
